@@ -1,0 +1,26 @@
+package com.example.post4_1
+
+
+
+import androidx.lifecycle.LiveData
+import androidx.room.Dao
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
+import androidx.room.Query
+import androidx.room.Update
+
+@Dao
+
+interface WargaDao {
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    fun insert(warga: Warga)
+
+    @Update
+    fun update(warga: Warga)
+    @Query("SELECT * FROM warga ORDER BY id ASC")
+    fun getAllWarga(): LiveData<List<Warga>>
+
+    @Query("DELETE FROM warga")
+    fun deleteAll()
+
+}
